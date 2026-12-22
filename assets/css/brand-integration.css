@@ -1,0 +1,549 @@
+@import url("/assets/brand/v1.0.0/tokens/brand.css");
+:root{--color-bg-primary:var(--annova-deep);--color-bg-secondary:var(--annova-navy);--color-bg-tertiary:#101a30;--color-background-main:var(--annova-deep);--color-surface:#101a30;--color-surface-alt:#14223e;--color-surface-strong:#14223e;--color-text-primary:var(--annova-white);--color-text-secondary:var(--annova-silver);--color-text-muted:var(--annova-silver);--color-accent-primary:var(--annova-gold);--color-accent-secondary:var(--annova-gold);--color-accent-glow:transparent;--shadow-glow:none;--font-heading:var(--annova-font-heading);--font-body:var(--annova-font-body);--radius-sm:6px;--radius-md:8px;--radius-lg:10px;--radius-xl:12px;--radius-2xl:14px;--section-space:88px}
+body{background:var(--annova-deep)}
+.site-header,.site-header.scrolled{background:#060a14;border-bottom:1px solid #26334b;box-shadow:none;backdrop-filter:none}
+.header-container{min-height:84px;gap:18px}.logo .annova-brand-logo{display:block;width:220px;height:auto;max-width:100%}.main-nav .nav-list{gap:18px}.main-nav .nav-list a{font-size:14px}.header-actions .btn{min-height:44px;padding:0 17px}
+.btn,.footer-brand>.btn.btn-primary{border-radius:6px;box-shadow:none;min-height:48px}.btn-primary,.footer-brand>.btn.btn-primary{background:var(--annova-gold);color:var(--annova-deep);border:1px solid var(--annova-gold)}.btn-primary:hover,.footer-brand>.btn.btn-primary:hover{background:#ffbd65;color:var(--annova-deep);box-shadow:none;transform:translateY(-2px)}.btn-secondary{background:transparent;border:1px solid #536078;box-shadow:none}.btn-secondary:hover{background:#14223e;border-color:var(--annova-gold)}
+.hero-section,.page-hero{background:var(--annova-deep);padding-block:86px}.hero-section::before,.hero-section::after,.page-hero::before,.page-hero::after,.section-space::before{display:none}.hero-container{grid-template-columns:1.08fr .92fr;gap:52px;align-items:center}.hero-content h1{font-size:clamp(40px,5vw,70px);letter-spacing:-.045em;line-height:1.04;max-width:720px}.hero-content h1 em{font-style:normal;color:var(--annova-gold)}.hero-text{font-size:18px;line-height:1.65;max-width:540px}.section-tag,.section-heading .section-tag{background:none;border:0;border-radius:0;padding:0;min-height:0;color:var(--annova-gold);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}.section-tag::before{content:"";width:22px;height:1px;background:currentColor;display:inline-block}.hero-features{margin-top:30px}.hero-features li::before{background:var(--annova-gold);box-shadow:none}
+.annova-showcase{display:grid;grid-template-rows:auto 1fr auto;align-items:stretch;min-height:410px;border:1px solid #334363;background:#0d1b3e;overflow:hidden;position:relative}.showcase-top,.showcase-bottom{display:flex;justify-content:space-between;gap:12px;padding:20px;color:var(--annova-silver);font-size:11px;letter-spacing:.06em;position:relative;z-index:1}.showcase-top{border-bottom:1px solid #334363}.showcase-bottom{border-top:1px solid #334363;flex-wrap:wrap}.showcase-art{display:grid;place-items:center;min-height:270px;background-image:linear-gradient(#ffffff0a 1px,transparent 1px),linear-gradient(90deg,#ffffff0a 1px,transparent 1px);background-size:36px 36px;position:relative}.showcase-art::before{content:"";position:absolute;width:72%;aspect-ratio:1;border:1px solid #f0a63f40;border-radius:50%}.showcase-art img{width:78%;max-width:350px;position:relative;z-index:1}
+.section-space{background:var(--annova-deep);border-top:1px solid #202d44}.section-heading{text-align:left;max-width:780px;margin:0 0 40px}.section-heading h2{font-size:clamp(30px,3.6vw,48px);letter-spacing:-.035em}.trust-bar{background:var(--annova-navy);border-block:1px solid #334363}.trust-item{background:transparent;box-shadow:none;border-radius:0}.services-grid,.pricing-grid{gap:16px}.service-card,.why-card,.process-step,.analytics-card,.price-card,.testimonial-card,.faq-item,.internal-summary-card,.service-detail-card,.internal-process-card,.internal-cta-box,.portfolio-use-case-card,.portfolio-showcase-card,.portfolio-card,.blog-card,.blog-article,.contact-form,.contact-page-form,.contact-map-card,.blog-related-card,.blog-cta{background:#101a30;border:1px solid #334363;border-radius:10px;box-shadow:none;backdrop-filter:none}.service-card:hover,.why-card:hover,.process-step:hover,.analytics-card:hover,.price-card:hover,.blog-card:hover{border-color:var(--annova-gold);box-shadow:none;transform:translateY(-3px)}.services-grid{counter-reset:service}.service-card{counter-increment:service;padding:30px}.service-card::before{content:"0" counter(service) " /";display:block;color:var(--annova-gold);font-size:13px;letter-spacing:.12em;margin-bottom:28px}.price-card{display:flex;flex-direction:column;padding:30px}.price-card .btn{margin-top:auto}.price-card.featured{background:var(--annova-navy);border-color:var(--annova-gold);transform:none;box-shadow:none}.price-label{font-family:var(--font-heading);font-size:clamp(19px,2vw,28px);color:var(--annova-gold);margin-block:10px}.site-footer{background:#0d1b3e;border-top:1px solid #334363}.internal-summary-card::before,.internal-cta-box::before,.blog-card::after,.blog-article::before{display:none}.page-hero-side-card{align-self:center}.portfolio-filter.active,.portfolio-filter:hover,.blog-category,.portfolio-badge,.service-detail-number{background:#14223e;border-color:#536078;color:var(--annova-gold)}
+:focus-visible{outline:2px solid var(--annova-gold);outline-offset:4px}
+@media(max-width:1100px){.logo .annova-brand-logo{width:185px}.main-nav .nav-list{gap:12px}.header-container{gap:12px}.header-actions .btn{padding-inline:12px}}
+@media(max-width:992px){.hero-container{grid-template-columns:1fr;gap:32px}.hero-section,.page-hero{padding-block:56px}.hero-content{text-align:left}.annova-showcase{width:100%;max-width:680px;min-height:330px}.main-nav .nav-list{background:#0d1b3e;border-radius:8px}.section-space{padding-block:64px}.logo .annova-brand-logo{width:200px}}
+@media(max-width:600px){.hero-content h1{font-size:clamp(36px,9vw,48px)}.hero-section,.page-hero{padding-block:42px}.section-space{padding-block:48px}.logo .annova-brand-logo{width:175px}.showcase-art{min-height:220px}.showcase-top,.showcase-bottom{padding:14px}.service-card,.price-card{padding:22px}.section-heading{margin-bottom:28px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+
+/* ANNOVATECH WEB-02.R1 */
+
+.hero-section,
+.page-hero {
+    padding-block: 48px 56px;
+}
+
+.hero-content .section-tag,
+.page-hero-content .section-tag {
+    margin: 0 0 18px;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.hero-content h1,
+.page-hero-content h1 {
+    font-size: clamp(36px, 4.2vw, 58px);
+    line-height: 1.08;
+    letter-spacing: -.04em;
+    margin: 0 0 20px;
+}
+
+.hero-text,
+.page-hero-content > p:not(.section-tag) {
+    font-size: 17px;
+    line-height: 1.65;
+    margin-bottom: 24px;
+}
+
+.hero-buttons {
+    margin-bottom: 18px;
+    gap: 12px;
+}
+
+.hero-features {
+    margin-top: 18px;
+    gap: 7px;
+}
+
+.hero-features li {
+    font-size: 14px;
+}
+
+.hero-visual.annova-showcase {
+    display: grid;
+    min-height: 0;
+    width: 100%;
+    padding: 0;
+    grid-template-rows: auto 1fr auto;
+    background: #0D1B3E;
+}
+
+.showcase-art {
+    min-height: 250px;
+    overflow: hidden;
+}
+
+.showcase-art img {
+    width: 65%;
+    max-width: 280px;
+    height: auto;
+}
+
+.showcase-art::before {
+    width: 56%;
+}
+
+.showcase-top,
+.showcase-bottom {
+    padding: 16px;
+}
+
+.internal-summary-card {
+    padding: 26px;
+}
+
+.service-detail-card,
+.service-card {
+    padding: 24px;
+    border-top: 2px solid #F0A63F;
+}
+
+.service-detail-number {
+    background: transparent;
+    border: 0;
+    padding: 0;
+    width: auto;
+    height: auto;
+    min-height: 0;
+    justify-content: flex-start;
+    font-size: 15px;
+    margin-bottom: 16px;
+}
+
+.service-detail-card h3,
+.service-card h3 {
+    font-size: 22px;
+    line-height: 1.25;
+}
+
+.service-detail-card p,
+.service-detail-card li,
+.price-card li {
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+#pricing .section-heading {
+    margin-bottom: 30px;
+}
+
+#pricing .price-card {
+    padding: 26px;
+}
+
+#pricing .price-label {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 5px 8px;
+    margin: 8px 0 18px;
+}
+
+#pricing .price-label strong {
+    font-size: clamp(28px, 3vw, 42px);
+    line-height: 1.1;
+    letter-spacing: -.04em;
+    font-weight: 700;
+}
+
+#pricing .price-label small {
+    font-size: 13px;
+    color: #B8BCC7;
+    font-weight: 500;
+}
+
+#pricing .price-label small:first-child {
+    flex-basis: 100%;
+}
+
+#pricing .price-card.featured {
+    border-top: 3px solid #F0A63F;
+}
+
+#pricing .price-card ul {
+    margin-block: 18px 24px;
+}
+
+@media (min-width: 1101px) {
+    .main-nav .nav-list a {
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 992px) {
+    .hero-section,
+    .page-hero {
+        padding-block: 40px;
+    }
+
+    .hero-container,
+    .page-hero-container {
+        gap: 28px;
+    }
+}
+
+@media (max-width: 600px) {
+    .hero-content h1,
+    .page-hero-content h1 {
+        font-size: clamp(32px, 8.5vw, 44px);
+    }
+
+    .showcase-art {
+        min-height: 210px;
+    }
+
+    #pricing .price-card,
+    .service-detail-card {
+        padding: 22px;
+    }
+}
+
+
+/* ANNOVATECH WEB-02.R2 */
+
+.process-step > span {
+    background: #0D1B3E;
+    background-image: none;
+    color: #F0A63F;
+    border: 1px solid #F0A63F;
+    border-radius: 6px;
+    box-shadow: none;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.process-step {
+    padding: 24px;
+}
+
+.process-step h3 {
+    font-size: 21px;
+    line-height: 1.25;
+}
+
+.process-step p {
+    font-size: 15px;
+    line-height: 1.65;
+}
+
+.page-hero .page-hero-content h1 {
+    font-size: clamp(34px, 4vw, 54px);
+    line-height: 1.1;
+    letter-spacing: -.035em;
+    text-wrap: balance;
+}
+
+.whatsapp-float {
+    background: #128C4A;
+    background-image: none;
+    box-shadow: none;
+    padding: 12px 18px;
+    min-height: 44px;
+    font-size: 14px;
+    border-radius: 8px;
+    right: 18px;
+    bottom: 18px;
+}
+
+.whatsapp-float:hover {
+    background: #107A40;
+    box-shadow: none;
+}
+
+.policy-page {
+    background: #060A14;
+}
+
+.policy-wrapper {
+    background: #0D1B3E;
+    border: 1px solid #334363;
+    border-radius: 10px;
+    box-shadow: none;
+    backdrop-filter: none;
+    padding: clamp(22px, 4vw, 48px);
+}
+
+.policy-wrapper::before {
+    display: none;
+}
+
+.policy-header {
+    text-align: left;
+}
+
+.policy-header h1 {
+    font-size: clamp(32px, 4vw, 48px);
+    line-height: 1.15;
+}
+
+.policy-header p {
+    margin-inline: 0;
+    font-size: 16px;
+}
+
+.policy-header .section-tag {
+    color: #F0A63F;
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+.policy-block {
+    background: #101A30;
+    border: 1px solid #334363;
+    border-radius: 8px;
+    backdrop-filter: none;
+}
+
+.policy-block h2 {
+    font-size: 22px;
+    color: #F5F7FA;
+}
+
+@media (max-width: 600px) {
+    .process-step,
+    .policy-block {
+        padding: 20px;
+    }
+
+    .whatsapp-float {
+        right: 12px;
+        bottom: 12px;
+    }
+}
+
+
+/* ANNOVATECH WEB-02.R3 */
+
+/* SISTEMA DE FORMULARIOS */
+
+:root {
+    --ui-field-bg: #101A30;
+    --ui-field-border: #334363;
+    --ui-field-text: #F5F7FA;
+    --ui-field-muted: #B8BCC7;
+    --ui-field-focus: #F0A63F;
+}
+
+form {
+    color-scheme: dark;
+    font-family: "IBM Plex Sans", sans-serif;
+}
+
+form label {
+    color: #F5F7FA;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+form input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="submit"]):not([type="reset"]):not([type="button"]):not([type="image"]):not([type="file"]):not([type="range"]):not([type="color"]),
+form select,
+form textarea {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 15px;
+    background: var(--ui-field-bg);
+    color: var(--ui-field-text);
+    border: 1px solid var(--ui-field-border);
+    border-radius: 7px;
+    font-family: "IBM Plex Sans", sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    box-shadow: none;
+    transition: border-color .18s, box-shadow .18s;
+}
+
+form input::placeholder,
+form textarea::placeholder {
+    color: var(--ui-field-muted);
+    opacity: .8;
+}
+
+form input:not([type="hidden"]):focus-visible,
+form select:focus-visible,
+form textarea:focus-visible {
+    border-color: var(--ui-field-focus);
+    outline: 2px solid var(--ui-field-focus);
+    outline-offset: 2px;
+}
+
+form select:not([multiple]):not([size]),
+form select:not([multiple])[size="1"] {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    padding-right: 44px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23F0A63F' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    background-size: 18px;
+    cursor: pointer;
+}
+
+form select option,
+form select optgroup {
+    background-color: #101A30;
+    color: #F5F7FA;
+}
+
+form textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+form input[type="checkbox"],
+form input[type="radio"] {
+    accent-color: #F0A63F;
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+form input:disabled,
+form select:disabled,
+form textarea:disabled,
+form button:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+form input[type="file"]::file-selector-button {
+    background: #0D1B3E;
+    color: #F5F7FA;
+    border: 1px solid #334363;
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin-right: 10px;
+    cursor: pointer;
+}
+
+form button[type="submit"],
+form input[type="submit"] {
+    background: #F0A63F;
+    color: #060A14;
+    border: 1px solid #F0A63F;
+    border-radius: 7px;
+    min-height: 48px;
+    font-family: "IBM Plex Sans", sans-serif;
+    font-weight: 600;
+    box-shadow: none;
+}
+
+form button[type="submit"]:hover:not(:disabled),
+form input[type="submit"]:hover:not(:disabled) {
+    background: #F5B85F;
+}
+
+/* TARJETAS DE CONTACTO */
+
+.contact-info-card,
+.contact-form-card,
+.contact-form-wrapper,
+.contact-info {
+    background: #0D1B3E;
+    background-image: none;
+    border-color: #334363;
+    border-radius: 10px;
+    box-shadow: none;
+    backdrop-filter: none;
+}
+
+/* ACCESIBILIDAD DE COMPONENTES */
+
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid #F0A63F;
+    outline-offset: 4px;
+}
+
+/* DISTRIBUCION DE ANALITICA */
+
+@media (min-width: 1100px) {
+    .stats-grid,
+    .metrics-grid,
+    .analytics-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 601px) and (max-width: 1099px) {
+    .stats-grid,
+    .metrics-grid,
+    .analytics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .stats-grid,
+    .metrics-grid,
+    .analytics-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    form input,
+    form select,
+    form textarea {
+        transition: none;
+    }
+}
+
+/* ANNOVATECH WEB-02.R3.1 */
+
+.contact-info {
+    box-sizing: border-box;
+    padding: clamp(24px, 3vw, 36px);
+    border: 1px solid #334363;
+    border-radius: 10px;
+    align-self: start;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.contact-info h2 {
+    font-size: clamp(28px, 3vw, 40px);
+    line-height: 1.15;
+    margin-bottom: 20px;
+}
+
+.contact-info p {
+    line-height: 1.7;
+}
+
+.contact-info .section-tag {
+    margin-bottom: 20px;
+}
+
+.contact-info a {
+    max-width: 100%;
+}
+
+form select:not([multiple]) {
+    min-height: 50px;
+    border-radius: 7px;
+    background-color: #101A30;
+    border-color: #334363;
+}
+
+form input:not([type]):not([hidden]),
+form input[type="text"],
+form input[type="email"],
+form input[type="tel"] {
+    min-height: 50px;
+    border-radius: 7px;
+}
+
+form select:focus-visible {
+    border-color: #F0A63F;
+    outline: 2px solid #F0A63F;
+    outline-offset: 2px;
+    box-shadow: none;
+}
+
+@media (max-width: 600px) {
+    .contact-info {
+        padding: 24px;
+    }
+}
