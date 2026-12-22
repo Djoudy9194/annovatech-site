@@ -1,5 +1,5 @@
-﻿const STATIC_CACHE = "annovatech-static-v3";
-const RUNTIME_CACHE = "annovatech-runtime-v3";
+﻿const STATIC_CACHE = "annovatech-static-v5";
+const RUNTIME_CACHE = "annovatech-runtime-v5";
 
 const APP_SHELL = [
   "/",
@@ -22,9 +22,26 @@ const APP_SHELL = [
   "/assets/js/counters.js",
   "/assets/js/slider.js",
   "/manifest.webmanifest",
-  "/assets/images/branding/icon-192.png",
-  "/assets/images/branding/icon-512.png",
-  "/assets/images/branding/apple-touch-icon.png"
+  "/pages/politicas.html",
+  "/assets/css/brand-integration.css",
+  "/assets/brand/v1.0.0/icons/icon-192.png",
+  "/assets/brand/v1.0.0/icons/icon-512.png",
+  "/assets/brand/v1.0.0/icons/apple-touch-icon.png",
+  "/assets/brand/v1.0.0/icons/favicon.svg",
+  "/assets/brand/v1.0.0/logos/annovatech-academy.svg",
+  "/assets/brand/v1.0.0/logos/annovatech-business.svg",
+  "/assets/brand/v1.0.0/logos/annovatech-en.svg",
+  "/assets/brand/v1.0.0/logos/annovatech-es.svg",
+  "/assets/brand/v1.0.0/logos/annovatech-horizontal-light.svg",
+  "/assets/brand/v1.0.0/logos/annovatech-horizontal.svg",
+  "/assets/brand/v1.0.0/logos/annovatech-ht.svg",
+  "/assets/brand/v1.0.0/symbols/annovatech-app-icon.svg",
+  "/assets/brand/v1.0.0/symbols/annovatech-symbol-black.svg",
+  "/assets/brand/v1.0.0/symbols/annovatech-symbol-gold.svg",
+  "/assets/brand/v1.0.0/symbols/annovatech-symbol-white.svg",
+  "/assets/css/custom-select.css",
+  "/assets/js/custom-select.js",
+  "/assets/css/blog-editorial.css"
 ];
 
 self.addEventListener("install", (event) => {
@@ -95,13 +112,21 @@ async function matchStoredResponse(request, url, isNavigation) {
     }
   }
 
-  return Response.error();
+  return new Response(
+    isNavigation ? "Sin conexión. Inténtalo nuevamente." : "",
+    {
+      status: 503,
+      headers: {
+        "Content-Type": "text/plain; charset=utf-8"
+      }
+    }
+  );
 }
 
 self.addEventListener("fetch", (event) => {
   const request = event.request;
 
-  if (request.method !== "GET") return;
+  if (request.method !== "GET" || request.headers.has("range")) return;
 
   const url = new URL(request.url);
 
@@ -109,14 +134,14 @@ self.addEventListener("fetch", (event) => {
 
   const isNavigation = request.mode === "navigate";
   const isStaticAsset =
-    /\.(?:css|js|png|svg|webp|jpg|jpeg|gif|woff2?)$/i.test(url.pathname) ||
+    /\.(?:css|js|png|svg|webp|jpg|jpeg|gif|ico|woff2?)$/i.test(url.pathname) ||
     url.pathname === "/manifest.webmanifest";
 
   if (!isNavigation && !isStaticAsset) return;
 
-  const networkResponse = fetch(request);
+  const networkResponse = fetch(request, { cache: "no-cache" });
   const cacheUpdate = networkResponse.then(async (response) => {
-    if (!response.ok) return;
+    if (!response.ok || response.type !== "basic") return;
 
     // Clone before opening storage; the original response remains deliverable.
     const responseClone = response.clone();
